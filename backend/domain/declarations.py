@@ -25,7 +25,7 @@ def certify(conn, code, version, body, actor):
         "SELECT c.code AS card, array_agg(t.id ORDER BY t.id) FILTER (WHERE s.eligible) AS passing "
         "FROM route_cards c LEFT JOIN reader_traces t "
         "ON (c.exhibit_code,c.version,c.code)=(t.exhibit_code,t.version,t.card_code) "
-        "LEFT JOIN trace_evaluations s ON s.trace_id=t.id "
+        "LEFT JOIN trace_evaluations s ON s.trace_id=t.id AND s.status='active' "
         "WHERE c.exhibit_code=%s AND c.version=%s GROUP BY c.code ORDER BY c.code", (code, version),
     ).fetchall()
     if not rows:
